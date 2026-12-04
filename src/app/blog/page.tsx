@@ -1,8 +1,18 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight, Calendar, ArrowRight, BookOpen } from 'lucide-react';
 import { safeSanityFetch } from '@/sanity/lib/client';
 import { urlFor } from '@/sanity/lib/image';
+import { getPageMetadata } from '@/sanity/lib/seo';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageMetadata('/blog', {
+    title: 'Industry Insights & Blog | M. Engle Petrochemicals',
+    description:
+      'Technical fuel specification guides, industrial petroleum market updates, and procurement insights from M. Engle Petrochemicals.',
+  });
+}
 
 interface PostItem {
   _id: string;

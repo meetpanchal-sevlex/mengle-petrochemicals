@@ -43,7 +43,13 @@ const highlights = [
   'PESO, Udyam & GST Authorized',
 ];
 
-export default function AboutPreview() {
+export default function AboutPreview({
+  heading,
+  text,
+}: {
+  heading?: string;
+  text?: string;
+} = {}) {
   return (
     <section className="py-10 sm:py-16 bg-white border-b border-slate-200 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
@@ -136,11 +142,12 @@ export default function AboutPreview() {
               className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]"
               style={{ fontFamily: 'var(--font-sora)' }}
             >
-              Trusted Industrial Oil &amp; Chemical Partner
+              {heading || 'Trusted Industrial Oil & Chemical Partner'}
             </h2>
 
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              M. Engle Petrochemicals delivers dependable wholesale sourcing of industrial fuels, base stocks, and specialty solvents across India—combining verifiable lab specifications with seamless tanker and barrel logistics.
+              {text ||
+                'M. Engle Petrochemicals delivers dependable wholesale sourcing of industrial fuels, base stocks, and specialty solvents across India—combining verifiable lab specifications with seamless tanker and barrel logistics.'}
             </p>
 
             {/* Compact 2-Col Checklist */}

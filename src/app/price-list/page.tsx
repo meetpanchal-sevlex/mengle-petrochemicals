@@ -1,8 +1,18 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { TrendingUp, Info, ArrowRight, ChevronRight, Layers } from 'lucide-react';
 import Papa from 'papaparse';
 import Link from 'next/link';
 import { TradingViewCharts } from '@/components/TradingViewCharts';
+import { getPageMetadata } from '@/sanity/lib/seo';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageMetadata('/price-list', {
+    title: 'Bulk Pricing & Market Indices | M. Engle Petrochemicals',
+    description:
+      'Live ex-depot wholesale prices for Furnace Oil, LDO, LSHS, Base Oils, MTO, C9 & C10 Solvents, plus live WTI & Brent Crude Oil indices.',
+  });
+}
 
 // ============================================================================
 // Google Sheets Integration (Auto-Updating Prices via Native Next.js Server Fetch)

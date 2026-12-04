@@ -16,6 +16,13 @@ import {
 interface HeroSectionProps {
   onOpenQuote: () => void;
   fadeUp?: any;
+  content?: {
+    heroBadge?: string;
+    heroTitleTop?: string;
+    heroTitleAccent?: string;
+    heroSubtitle?: string;
+    heroDescription?: string;
+  } | null;
 }
 
 const HERO_SLIDES = [
@@ -76,8 +83,19 @@ const CATEGORIES = [
   'Petrochemicals',
 ];
 
-export default function HeroSection({ onOpenQuote }: HeroSectionProps) {
+export default function HeroSection({ onOpenQuote, content }: HeroSectionProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  const slides = [
+    {
+      ...HERO_SLIDES[0],
+      titleTop: content?.heroTitleTop || HERO_SLIDES[0].titleTop,
+      titleAccent: content?.heroTitleAccent || HERO_SLIDES[0].titleAccent,
+      subtitle: content?.heroSubtitle || HERO_SLIDES[0].subtitle,
+      description: content?.heroDescription || HERO_SLIDES[0].description,
+    },
+    HERO_SLIDES[1],
+  ];
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -91,7 +109,7 @@ export default function HeroSection({ onOpenQuote }: HeroSectionProps) {
   const handlePrev = () =>
     setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
 
-  const slide = HERO_SLIDES[currentSlide];
+  const slide = slides[currentSlide];
 
   return (
     <section className="relative bg-slate-950 text-white overflow-hidden pt-10 pb-10 sm:pt-16 sm:pb-16 lg:pt-24 lg:pb-20 border-b border-slate-800 min-h-[470px] sm:min-h-[600px] lg:min-h-[650px] flex items-center group/hero">
@@ -155,7 +173,7 @@ export default function HeroSection({ onOpenQuote }: HeroSectionProps) {
               style={{ fontFamily: 'var(--font-plus-jakarta)' }}
             >
               <ShieldCheck className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-              <span>PESO AUTHORIZED & UDYAM REGISTERED SUPPLIER</span>
+              <span>{content?.heroBadge || 'PESO AUTHORIZED & UDYAM REGISTERED SUPPLIER'}</span>
               <span className="text-slate-400 text-[11px] hidden sm:inline group-hover:text-amber-400 transition-colors">
                 • View Compliance →
               </span>

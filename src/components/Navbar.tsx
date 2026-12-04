@@ -148,6 +148,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
 
           <Link href="/compliance" className={cn("transition-colors", pathname === "/compliance" ? "text-amber-600 font-bold" : "hover:text-slate-900")}>Compliance</Link>
           <Link href="/price-list" className={cn("transition-colors", pathname === "/price-list" ? "text-amber-600 font-bold" : "hover:text-slate-900")}>Price List</Link>
+          <Link href="/blog" className={cn("transition-colors", pathname.startsWith("/blog") ? "text-amber-600 font-bold" : "hover:text-slate-900")}>Blog</Link>
           
           <Link href="/contact" className={cn("transition-colors", pathname === "/contact" ? "text-amber-600 font-bold" : "hover:text-slate-900")}>Contact</Link>
         </div>
@@ -184,8 +185,8 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             style={{ fontFamily: 'var(--font-plus-jakarta)' }}
           >
             <div className="px-5 py-6 space-y-4">
-              {['/', '/about', '/compliance', '/price-list', '/contact'].map((href, i) => {
-                const labels = ['Home', 'About Us', 'Compliance & Licenses', 'Live Price List', 'Contact'];
+              {['/', '/about', '/compliance', '/price-list', '/blog', '/contact'].map((href, i) => {
+                const labels = ['Home', 'About Us', 'Compliance & Licenses', 'Live Price List', 'Blog & Insights', 'Contact'];
                 return (
                   <Link
                     key={i}

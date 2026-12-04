@@ -1,7 +1,20 @@
 import type { MetadataRoute } from 'next';
+import { safeSanityFetch } from '@/sanity/lib/client';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.menglepetro.com';
+
+  const posts = await safeSanityFetch<{ slug: { current: string } }[]>(
+    `*[_type == "post" && defined(slug.current)]{ slug }`,
+    {},
+    []
+  );
+
+  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug.current}`,
+    changeFrequency: 'weekly',
+    priority: 0.65,
+  }));
 
   return [
     {
@@ -34,5 +47,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.7,
     },
+    ...blogEntries,
   ];
 }
