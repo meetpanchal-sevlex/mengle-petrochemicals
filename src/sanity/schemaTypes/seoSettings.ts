@@ -7,8 +7,8 @@ export const seoSettingsType = defineType({
   fields: [
     defineField({
       name: 'ga4MeasurementId',
-      title: 'Google Analytics 4 Measurement ID',
-      description: 'Paste your GA4 ID (e.g. G-XXXXXXXXXX)',
+      title: 'Google Analytics 4 / Tag ID',
+      description: 'Paste your GA4 Measurement ID (G-XXXXXXXXXX) or Google Tag ID (GTM-XXXXXXXX)',
       type: 'string',
     }),
     defineField({

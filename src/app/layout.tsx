@@ -99,7 +99,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const seo = await safeSanityFetch<SeoSettingsDoc | null>(SEO_QUERY, {}, null);
-  const ga4Id = seo?.ga4MeasurementId?.trim();
+  const trackingId = seo?.ga4MeasurementId?.trim() || 'GTM-PTBLXHD9';
+  const isGtm = trackingId.startsWith('GTM-');
 
   return (
     <html
@@ -107,19 +108,29 @@ export default async function RootLayout({
       className={`${sora.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <body className="min-h-screen bg-[#FAFAFA] text-[#0B1120] antialiased flex flex-col">
-        {ga4Id && (
+        {trackingId && (
           <>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
+              src={
+                isGtm
+                  ? `https://www.googletagmanager.com/gtm.js?id=${trackingId}`
+                  : `https://www.googletagmanager.com/gtag/js?id=${trackingId}`
+              }
               strategy="afterInteractive"
             />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${ga4Id}');
-              `}
+            <Script id="google-tag-init" strategy="afterInteractive">
+              {isGtm
+                ? `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                `
+                : `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${trackingId}');
+                `}
             </Script>
           </>
         )}
