@@ -99,7 +99,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const seo = await safeSanityFetch<SeoSettingsDoc | null>(SEO_QUERY, {}, null);
-  const trackingId = seo?.ga4MeasurementId?.trim() || 'GTM-PTBLXHD9';
+  const trackingId = seo?.ga4MeasurementId?.trim() || 'G-XL59ZHDPNM';
   const isGtm = trackingId.startsWith('GTM-');
 
   return (
